@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feedback - EducaTODOS 2.0</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Pinyon+Script&family=Roboto&family=Squada+One&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+
+  <!-- jQuery e Bootstrap -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+  <style>
+    /* =========================
+       Feedback - Estilo do EducaTODOS
+    ========================= */
+    .wrap-feedback {
+      width: 100%;
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px;
+      background: rgba(32,32,54,0.85);
+    }
+
+    .feedback {
+      background: rgba(32,32,54,0.9);
+      padding: 40px;
+      border-radius: 15px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+    }
+
+    .feedback h1 {
+      text-align: center;
+      color: #fd5e08;
+      margin-bottom: 30px;
+      font-family: 'Squada One', cursive;
+    }
+
+    .row {
+      position: relative;
+      margin-bottom: 25px;
+    }
+
+    .row_input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #fd5e08;
+      border-radius: 8px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 16px;
+      color: #fff;
+      background: rgba(50,50,70,0.7);
+    }
+
+    .row_input:focus {
+      outline: none;
+      box-shadow: 0 0 5px #fd5e08;
+    }
+
+    .label {
+      position: absolute;
+      left: 15px;
+      top: 12px;
+      color: #ccc;
+      font-size: 14px;
+      pointer-events: none;
+      transition: 0.2s ease all;
+    }
+
+    .row_input:focus ~ .label,
+    .row_input:valid ~ .label {
+      top: -18px;
+      left: 0;
+      font-size: 16px;
+      color: #fd5e08;
+    }
+
+    .button button {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #fd5e08;
+      border-radius: 8px;
+      background: #fd5e08;
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .button button:hover {
+      background: #fff;
+      color: #fd5e08;
+    }
+  </style>
+</head>
+<body class="main-page">
+
+  <!-- Header -->
+  <header>
+    <div class="overlay">
+      <img src="assets/images/logo.png" alt="EducaTODOS" class="logo">
+      <h3>Compartilhando conhecimento</h3>
+      <p>Aprenda com conteúdos interativos e divertidos!</p>
+      <button onclick="location.href='conteudo.html'">Explorar Conteúdo</button>
+    </div>
+  </header>
+
+  <!-- Menu de navegação -->
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html"><span>Início</span></a></li>
+      <li><a href="conteudo.html"><span>Conteúdo</span></a></li>
+      <li><a href="feedback.html"><span>Feedback</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Formulário de Feedback -->
+  <div class="wrap-feedback">
+    <div class="feedback">
+      <h1>Deixe seu Feedback</h1>
+      <form action="https://formsubmit.co/caiovitor7003@gmail.com" method="POST">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="row">
+          <input type="text" name="name" class="row_input" required>
+          <label class="label">Seu Nome</label>
+        </div>
+        <div class="row">
+          <input type="email" name="email" class="row_input" required>
+          <label class="label">Seu Email</label>
+        </div>
+        <div class="row">
+          <textarea name="message" class="row_input" rows="5" required></textarea>
+          <label class="label">Mensagem</label>
+        </div>
+        <div class="row button">
+          <button type="submit">Enviar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Player de Música -->
+  <div class="music-player" id="music-player">
+    <div id="album-art"></div>
+    <div id="track">Carregando...</div>
+    <div id="artist">---</div>
+    <div class="controls">
+      <button id="prev" class="control-btn">⏮</button>
+      <button id="play" class="control-btn">▶</button>
+      <button id="next" class="control-btn">⏭</button>
+    </div>
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+    <audio id="audio"></audio>
+  </div>
+
+  <!-- Floating Menu -->
+  <div class="col">
+    <div class="con">
+      <div class="bar top-bar"></div>
+      <div class="bar middle-bar"></div>
+      <div class="bar bottom-bar"></div>
+    </div>
+    <div class="icns" id="icns">
+      <div class="icn" id="login" title="Login">
+        <div class="glyphicon glyphicon-user midicon"></div>
+      </div>
+      <div class="icn" id="increase-font" title="Aumentar Fonte">
+        <div class="glyphicon glyphicon-plus midicon"></div>
+      </div>
+      <div class="icn" id="decrease-font" title="Diminuir Fonte">
+        <div class="glyphicon glyphicon-minus midicon"></div>
+      </div>
+      <div class="icn" id="contrast" title="Contraste">
+        <div class="glyphicon glyphicon-eye-open midicon"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 EducaTODOS. Todos os direitos reservados.</p>
+    <p class="music-info">
+      Todos Direitos das músicas ao:
+      <a href="https://www.youtube.com/channel/UCrOw0E3-URvN_y54hX9Jg6Q" target="_blank">Purrple Cat</a>
+    </p>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+  <script src="js/floating-menu.js"></script>
+  <script src="js/login.js"></script>
+
+</body>
+</html>

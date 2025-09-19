@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Quiz EducaTODOS</title>
+
+  <!-- ligando o CSS do quiz (arquivo em css/quiz.css) -->
+  <link rel="stylesheet" href="css/quiz.css">  
+
+  <!-- CSS do botão Voltar -->
+  <style>
+    #voltarBtn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      padding: 10px 20px;
+      background-color: #ff4d4d;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      z-index: 1000; /* garante que fique acima de outros elementos */
+    }
+
+    #voltarBtn:hover {
+      background-color: #ff1a1a;
+    }
+  </style>
+
+</head>
+<body>
+  
+  <main class="page-wrap">
+    <section class="quiz-panel">
+      <header class="quiz-header">
+        <h1>Quiz EducaTODOS</h1>
+        <p>
+          Bem-vindo ao Quiz! Cada série/ano contém <strong>15 perguntas</strong>.
+          Escolha sua série e clique em <strong>Começar</strong>. Ao final você verá quantas acertou e errou.
+        </p>
+      </header>
+      
+      <!-- botão voltar -->
+      <button id="voltarBtn" onclick="window.location.href='conteudo.html'">Voltar</button>
+
+      <!-- seleção da série -->
+      <div id="intro" class="intro">
+        <label for="serie">Escolha sua série / ano:</label>
+        <select id="serie" aria-label="Selecione a série">
+          <option value="1serie">1ª Série</option>
+          <option value="2serie">2ª Série</option>
+          <option value="3serie">3ª Série</option>
+          <option value="4serie">4ª Série</option>
+          <option value="5serie">5ª Série</option>
+          <option value="6serie">6ª Série</option>
+          <option value="7serie">7ª Série</option>
+          <option value="8serie">8ª Série</option>
+          <option value="1ano">1º Ano</option>
+          <option value="2ano">2º Ano</option>
+          <option value="3ano">3º Ano</option>
+        </select>
+
+        <div class="controls">
+          <button id="startBtn" class="btn">Começar</button>
+        </div>
+      </div>
+
+      <!-- área do quiz -->
+      <div id="quizArea" class="hidden">
+        <div class="quiz-top">
+          <div id="progress">Pergunta <span id="current">1</span> / <span id="total">15</span></div>
+          <div id="scoreBadge">Acertos: <span id="score">0</span></div>
+        </div>
+
+        <h2 id="questionText" class="question"></h2>
+        <div id="options" class="options"></div>
+
+        <div class="controls">
+          <button id="nextBtn" class="btn secondary hidden">Próxima</button>
+          <button id="quitBtn" class="btn secondary">Sair</button>
+        </div>
+      </div>
+
+      <!-- resultado -->
+      <div id="resultArea" class="hidden result-area">
+        <h2>Resultado</h2>
+        <p id="resultText"></p>
+        <div class="controls">
+          <button id="restartBtn" class="btn">Refazer / Voltar</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/quiz.js"></script>
+</body>
+</html>

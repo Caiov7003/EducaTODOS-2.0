@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - EducaTODOS 2.0</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+</head>
+<body class="login-page">
+  <div class="container">
+    <div class="form-container" id="formContainer">
+
+      <!-- Login Form -->
+      <form class="form login-form active" id="login-form">
+        <h2>Login</h2>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Senha" required>
+        <button type="submit">Login</button>
+        <p>Não tem conta? <span id="showSignup" data-show-form="register-form">Cadastrar</span></p>
+      </form>
+
+      <!-- Cadastro Form -->
+      <form class="form signup-form" id="register-form">
+        <h2>Cadastrar</h2>
+        <input type="text" name="name" placeholder="Nome completo" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="password" name="password" placeholder="Senha" required>
+        <button type="submit">Cadastrar</button>
+        <p>Já tem conta? <span id="showLogin" data-show-form="login-form">Login</span></p>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="js/login.js"></script>
+</body>
+</html>

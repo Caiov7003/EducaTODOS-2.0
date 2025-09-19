@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EducaTODOS 2.0</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Pinyon+Script&family=Roboto&family=Squada+One&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+
+  <!-- jQuery e Bootstrap -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</head>
+<body class="main-page">
+
+  <!-- Header -->
+  <header>
+    <div class="overlay">
+      <img src="assets/images/logo.png" alt="EducaTODOS" class="logo">
+      <h3>Compartilhando conhecimento</h3>
+      <p>Aprenda com conteúdos interativos e divertidos!</p>
+      <button onclick="location.href='conteudo.html'">Explorar Conteúdo</button>
+    </div>
+  </header>
+
+  <!-- Menu de navegação -->
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html"><span>Início</span></a></li>
+      <li><a href="conteudo.html"><span>Conteúdo</span></a></li>
+      <li><a href="feedback.html"><span>Feedback</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Seção: Um Pouco da História do EducaTodos -->
+  <main>
+    <section class="historia-site">
+      <div class="texto">
+        <h2>Um Pouco da História do EducaTodos</h2>
+        <p>Oi, tudo bem? Fico muito feliz e honrado por você estar aqui. Seja bem-vindo ao meu pequeno sonho! Sem perder tempo, vou te contar um pouco sobre a história do EducaTodos.</p>
+        <p>Tudo começou em junho de 2024, durante o segundo bimestre da minha faculdade de Análise e Desenvolvimento de Sistemas. Eu precisava realizar uma atividade extensionista, e, para ser sincero, aquilo foi totalmente novo para mim — nunca tinha feito nada parecido. Precisava ter uma ideia, e depois de muito pensar, surgiu o conceito do site.</p>
+        <p>A ideia original era simples: criar um site de estudos acessível para qualquer pessoa, sem barreiras, um espaço inclusivo de verdade. Eu não tinha certeza de como faria isso perfeitamente, mas decidi seguir em frente. Após a aprovação do tema, comecei a colocar a mão na massa. Dias, tardes e noites inteiras dedicadas a um único projeto — afinal, era o meu primeiro site.</p>
+        <p>Revisei aulas várias vezes, pesquisei no YouTube, no Google, tirei dúvidas com professores… Dois meses se passaram. Com muita luta, foco e determinação, consegui chegar à primeira versão do EducaTodos, que foi a versão que entreguei. Inclusive, tive a oportunidade de apresentá-la em uma escola, o que foi uma experiência incrível! Pedi para amigos compartilharem o site, e a recepção foi maravilhosa — as pessoas realmente gostaram da ideia.</p>
+        <p>Ao longo do tempo, fiz pequenas atualizações no site. Mas, cerca de oito meses depois, chegou a tão esperada segunda etapa da atividade extensionista, onde eu precisava apresentar uma nova versão do site. No início, eu só queria dar um “up” no que já existia, mas depois pensei melhor e decidi recomeçar totalmente do zero. Foi arriscado, mas durante esse tempo eu aprendi tantas coisas novas que percebi que o projeto antigo me limitava.</p>
+        <p>Juntando tudo que aprendi, nasceu a versão 2.0 do EducaTodos. Ah, se você já se perguntou o porquê do “2.0”, agora já sabe!</p>
+        <p>Enfim, não quero tomar muito do seu tempo, afinal, você está aqui para estudar, certo? Fique à vontade, explore o site e aproveite! E se tiver qualquer dúvida ou sugestão, é só deixar um recado no feedback que eu te ajudo sem problemas.</p>
+        <p>Tamo junto! 🙌</p>
+      </div>
+      <div class="imagem">
+        <img src="assets/images/logo-antiga.png" alt="Logo Antiga do EducaTodos">
+      </div>
+    </section>
+  </main>
+
+  <!-- Player de Música -->
+  <div class="music-player" id="music-player">
+    <div id="album-art"></div>
+    <div id="track">Carregando...</div>
+    <div id="artist">---</div>
+    <div class="controls">
+      <button id="prev" class="control-btn">⏮</button>
+      <button id="play" class="control-btn">▶</button>
+      <button id="next" class="control-btn">⏭</button>
+    </div>
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+    <audio id="audio"></audio>
+  </div>
+
+  <!-- Floating Menu -->
+  <div class="col">
+    <div class="con">
+      <div class="bar top-bar"></div>
+      <div class="bar middle-bar"></div>
+      <div class="bar bottom-bar"></div>
+    </div>
+    <div class="icns" id="icns">
+      <!-- Ícone de Login (inicial) -->
+      <div class="icn" id="login" title="Login">
+        <div class="glyphicon glyphicon-user midicon"></div>
+      </div>
+      <!-- Perfil do usuário será adicionado dinamicamente -->
+      <!-- Botões de acessibilidade -->
+      <div class="icn" id="increase-font" title="Aumentar Fonte">
+        <div class="glyphicon glyphicon-plus midicon"></div>
+      </div>
+      <div class="icn" id="decrease-font" title="Diminuir Fonte">
+        <div class="glyphicon glyphicon-minus midicon"></div>
+      </div>
+      <div class="icn" id="contrast" title="Contraste">
+        <div class="glyphicon glyphicon-eye-open midicon"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 EducaTODOS. Todos os direitos reservados.</p>
+    <p class="music-info">
+      Todos Direitos das músicas ao:
+      <a href="https://www.youtube.com/channel/UCrOw0E3-URvN_y54hX9Jg6Q" target="_blank">Purrple Cat</a>
+    </p>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+  <script src="js/floating-menu.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+/* =========================
+   Reset básico
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  min-height: 100%;
+  font-family: 'Roboto', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
+
+/* =========================
+   Body e fundo
+========================= */
+body {
+  background-image: url('../assets/images/fundo.jpg');
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background 0.5s ease;
+}
+
+body.contrast {
+  background-image: url('../assets/images/fundo2.jpg');
+}
+
+/* =========================
+   Main
+========================= */
+main {
+  width: 100%;
+  padding: 20px;
+  display: block;
+}
+
+/* =========================
+   Header
+========================= */
+header {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  text-align: center;
+  border-radius: 0 0 85% 85% / 30%;
+  overflow: hidden;
+  background: url('../assets/images/header-bg.jpg') center/cover no-repeat fixed;
+  margin-bottom: 50px;
+  z-index: 1;
+}
+
+header .overlay {
+  width: 100%;
+  height: 100%;
+  padding: 50px;
+  background: linear-gradient(135deg, #9f05ff69 10%, #fd5e086b 100%);
+  color: #fff;
+  text-shadow: 1px 1px 1px #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+header .logo {
+  width: 600px;
+  max-width: 98%;
+  margin-bottom: 20px;
+}
+
+/* =========================
+   Navegação
+========================= */
+nav.nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin: 20px auto;
+}
+
+nav.nav ul li a {
+  position: relative;
+  display: block;
+  width: 220px;
+  height: 70px;
+  line-height: 70px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-family: 'Squada One', cursive;
+  font-size: 28px;
+  color: #fff;
+  overflow: hidden;
+  z-index: 1;
+  text-decoration: none;
+}
+
+nav.nav ul li a span {
+  display: block;
+  background: linear-gradient(120deg, #6559ae, #ff7159, #6559ae);
+  background-size: 400% 400%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient 3s ease-in-out infinite;
+}
+
+nav.nav ul li a::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  z-index: -1;
+  background: linear-gradient(120deg, #6559ae, #ff7159, #6559ae);
+  background-size: 400% 400%;
+  clip-path: polygon(
+    0% 100%, 4px 100%, 4px 4px, 216px 4px, 216px 66px, 4px 66px, 4px 100%, 100% 100%, 100% 0%, 0% 0%
+  );
+  animation: border 3s ease-in-out infinite;
+}
+
+/* =========================
+   Footer
+========================= */
+footer {
+  width: 100%;
+  padding: 20px;
+  text-align: center;
+  background: rgba(32,32,54,0.67);
+  color: #fff;
+  margin-top: 50px;
+}
+
+footer a {
+  color: #ff6f61;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* =========================
+   Player fixo
+========================= */
+.music-player {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  width: 220px;
+  padding: 15px;
+  border-radius: 16px;
+  background: rgba(32,32,54,0.6);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+  text-align: center;
+  color: #fff;
+  z-index: 9999;
+}
+
+#album-art {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  background-size: cover;
+  background-position: center;
+}
+
+#track {
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+#artist {
+  font-size: 12px;
+  opacity: 0.8;
+  margin-bottom: 10px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+button.control-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: #fff;
+  color: #333;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+button.control-btn:hover {
+  background: #fd5e08;
+  color: #fff;
+  transform: scale(1.1);
+}
+
+.progress-container {
+  width: 100%;
+  height: 5px;
+  background: #333;
+  border-radius: 5px;
+  margin-bottom: 8px;
+}
+
+#progress-bar {
+  width: 0;
+  height: 5px;
+  background: #fd5e08;
+  border-radius: 5px;
+}
+
+/* =========================
+   Floating menu
+========================= */
+.col {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 80px;
+  display: inline-grid;
+  z-index: 9999;
+}
+
+.con {
+  cursor: pointer;
+  background: #1234;
+  padding: 15px;
+  border-radius: 0 0 70% 70%;
+}
+
+.bar {
+  display: block;
+  height: 5px;
+  width: 40px;
+  margin: 6px auto;
+  background: #123;
+  transition: 0.3s;
+}
+
+.con:hover .bar {
+  background-color: #fff;
+}
+
+.icns {
+  display: none;
+  margin-top: 10px;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.icn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(90deg, #fff, #fff, #123, #123);
+  background-size: 300%;
+  background-position: right;
+  transition: 0.5s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.icn:hover {
+  background-position: left;
+  color: #123;
+}
+
+.midicon {
+  font-size: 25px;
+  line-height: 1;
+}
+
+.icn img {
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: auto;
+  pointer-events: none;
+}
+
+#logout {
+  background: linear-gradient(90deg, #fd5e08, #ff7159);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.top-transform {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.middle-transform {
+  opacity: 0;
+}
+
+.bottom-transform {
+  transform: rotate(-45deg) translate(7px, -6px);
+}
+
+/* =========================
+   Animações
+========================= */
+@keyframes gradient {
+  0% { background-position: 14% 0%; }
+  50% { background-position: 87% 100%; }
+  100% { background-position: 14% 0%; }
+}
+
+@keyframes border {
+  0% { clip-path: polygon(0% 100%, 4px 100%, 4px 4px, 216px 4px, 216px 66px, 4px 66px, 4px 100%, 100% 100%, 100% 0%, 0% 0%); }
+  25% { clip-path: polygon(0% 100%, 4px 100%, 4px 4px, 216px 4px, 216px 66px, 4px 66px, 4px 100%, 100% 100%, 100% 0%, 0% 0%); }
+  50% { clip-path: polygon(0% 100%, 4px 100%, 4px 4px, 216px 4px, 216px 4px, 4px 4px, 4px 4px, 216px 4px, 100% 0%, 0% 0%); }
+  75% { clip-path: polygon(0% 100%, 4px 100%, 4px 4px, 4px 4px, 4px 4px, 4px 4px, 4% 0%, 0% 0%); }
+  100% { clip-path: polygon(0% 100%, 4px 100%, 4px 100%, 4px 100%, 4px 100%, 4px 100%, 4px 100%, 4% 100%, 4px 100%, 0% 100%); }
+}
+
+/* =========================
+   Seção Dicas de Estudo (Abas)
+========================= */
+.dicas-section {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 20px;
+}
+
+.dicas-titulo {
+  text-align: center;
+  font-family: 'Kaushan Script', cursive;
+  font-size: 36px;
+  margin-bottom: 30px;
+  color: #fff;
+  text-shadow: 1px 1px 4px #000;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  border-radius: 8px;
+  transition: 0.3s;
+  background-color: rgba(0,0,0,0.7);
+  color: #fff;
+  font-weight: bold;
+}
+
+.tab-btn.active {
+  background-color: rgba(0,0,0,0.9);
+}
+
+.tab-content {
+  display: none; /* Nenhuma aba visível por padrão */
+  background-color: rgba(0,0,0,0.85); /* Preto transparente */
+  padding: 20px;
+  border-radius: 10px;
+  max-height: 700px;
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #fff; /* Letras brancas */
+  font-family: 'Roboto', sans-serif;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* Scrollbar personalizada */
+.tab-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.tab-content::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.1);
+}
+
+.tab-content::-webkit-scrollbar-thumb {
+  background: #ff6f61;
+  border-radius: 4px;
+}
+
+.tab-content::-webkit-scrollbar-thumb:hover {
+  background: #ff4c3b;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+}
+
+.card {
+  flex: 1 1 300px;
+  background-color: rgba(0,0,0,0.6);
+  padding: 15px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+  transition: transform 0.3s;
+  color: #fff;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+/* =========================
+   História estilo jornal
+========================= */
+.historia-site {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 50px auto;
+  padding: 40px;
+  background: rgba(32,32,54,0.85);
+  color: #fff;
+  border-radius: 15px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.historia-site .texto {
+  flex: 1;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  text-align: justify;
+}
+
+.historia-site .imagem {
+  flex: 0 0 300px;
+  max-width: 40%;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.historia-site .imagem img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* =========================
+   Responsividade
+========================= */
+@media (max-width: 992px) {
+  .historia-site {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .historia-site .imagem {
+    max-width: 80%;
+    margin: 20px auto 0 auto;
+  }
+
+  nav.nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  nav.nav ul li a {
+    font-size: 22px;
+    height: auto;
+    line-height: normal;
+    padding: 10px 0;
+  }
+
+  .cards {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .dicas-titulo {
+    font-size: 28px;
+  }
+
+  .tab-btn {
+    font-size: 14px;
+    padding: 8px 15px;
+  }
+
+  .card {
+    flex: 1 1 90%;
+  }
+}

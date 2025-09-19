@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EducaTODOS 2.0</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Pinyon+Script&family=Roboto&family=Squada+One&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/login.css">
+
+  <!-- jQuery e Bootstrap -->
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+
+  <style>
+    /* Estilo das abas com fundo preto transparente e texto branco */
+    .tab-content {
+      display: none;
+      background: rgba(0,0,0,0.8);
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      position: relative;
+      margin-top: 15px;
+      white-space: pre-wrap;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+    .tab-content.active { display: block; }
+
+    .tab-content pre {
+      background: transparent;
+      color: #fff;
+      font-family: inherit;
+      margin: 0;
+      white-space: pre-wrap;
+      font-size: 16px; /* tamanho base */
+    }
+
+    .close-tab {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      background: #ff4444;
+      border: none;
+      color: white;
+      font-size: 18px;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .close-tab:hover { background: #cc0000; }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .tab-btn {
+      background: #222;
+      color: #fff;
+      border: 1px solid #444;
+      padding: 10px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: #444; border-color: #888; }
+
+    /* Scrollbar estilizada */
+    .tab-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    .tab-content::-webkit-scrollbar-thumb {
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 4px;
+    }
+    .tab-content::-webkit-scrollbar-track { background: transparent; }
+
+    /* Seção do Quiz */
+    .quiz-section {
+      background: rgba(0,0,0,0.85);
+      color: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      margin-top: 30px;
+      text-align: center;
+    }
+    .quiz-section h2 { margin-bottom: 20px; }
+    .start-quiz-btn {
+      margin-top: 20px;
+      padding: 10px 25px;
+      background-color: #222;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .start-quiz-btn:hover { background-color: #444; }
+  </style>
+</head>
+<body class="main-page">
+
+  <!-- Header -->
+  <header>
+    <div class="overlay">
+      <img src="assets/images/logo.png" alt="EducaTODOS" class="logo">
+      <h3>Compartilhando conhecimento</h3>
+      <p>Aprenda com conteúdos interativos e divertidos!</p>
+      <button onclick="location.href='conteudo.html'">Explorar Conteúdo</button>
+    </div>
+  </header>
+
+  <!-- Menu de navegação -->
+  <nav class="nav">
+    <ul>
+      <li><a href="index.html"><span>Início</span></a></li>
+      <li><a href="conteudo.html"><span>Conteúdo</span></a></li>
+      <li><a href="feedback.html"><span>Feedback</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Player de Música -->
+  <div class="music-player" id="music-player">
+    <div id="album-art"></div>
+    <div id="track">Carregando...</div>
+    <div id="artist">---</div>
+    <div class="controls">
+      <button id="prev" class="control-btn">⏮</button>
+      <button id="play" class="control-btn">▶</button>
+      <button id="next" class="control-btn">⏭</button>
+    </div>
+    <div class="progress-container">
+      <div id="progress-bar"></div>
+    </div>
+    <audio id="audio"></audio>
+  </div>
+
+  <!-- Floating Menu -->
+  <div class="col">
+    <div class="con">
+      <div class="bar top-bar"></div>
+      <div class="bar middle-bar"></div>
+      <div class="bar bottom-bar"></div>
+    </div>
+    <div class="icns" id="icns">
+      <div class="icn" id="login" title="Login">
+        <div class="glyphicon glyphicon-user midicon"></div>
+      </div>
+      <div class="icn" id="increase-font" title="Aumentar Fonte">
+        <div class="glyphicon glyphicon-plus midicon"></div>
+      </div>
+      <div class="icn" id="decrease-font" title="Diminuir Fonte">
+        <div class="glyphicon glyphicon-minus midicon"></div>
+      </div>
+      <div class="icn" id="contrast" title="Contraste">
+        <div class="glyphicon glyphicon-eye-open midicon"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seção de Dicas -->
+  <section class="dicas-section">
+    <h2 class="dicas-titulo">💡 Dicas de Estudo</h2>
+
+    <div class="tabs">
+      <button class="tab-btn" data-tab="fund1">📚 Fundamental (1º ao 5º ano)</button>
+      <button class="tab-btn" data-tab="fund2">🧮 Fundamental II (6º ao 9º ano)</button>
+      <button class="tab-btn" data-tab="medio">🧠 Ensino Médio (1º ao 3º)</button>
+    </div>
+
+    <!-- Abas completas -->
+    <div id="fund1" class="tab-content">
+      <button class="close-tab">✖ Fechar</button>
+      <pre>📚 Fundamental (1º ao 5º ano)
+
+Matemática
+Use objetos do dia a dia: tampinhas, brinquedos ou frutas para praticar adição, subtração, multiplicação e divisão.
+Jogos e desafios: faça pequenos campeonatos de tabuada ou use aplicativos educativos.
+Problemas práticos: peça para a criança ajudar nas compras, somando preços ou conferindo troco.
+
+Português
+Leitura diária: 15 minutos por dia de leitura em voz alta.
+Reconto oral ou escrito: depois da leitura, peça para a criança contar a história com suas palavras.
+Caça-palavras e cruzadinhas: ajudam na ortografia e vocabulário.
+Produção de textos curtos: escrever pequenas histórias ou cartas para familiares.
+
+Ciências
+Experiências simples: plantar feijões no algodão para observar o crescimento.
+Observação do ambiente: identificar plantas, insetos e nuvens. Incentive perguntas.
+Vídeos educativos curtos: use canais confiáveis do YouTube.
+
+Geografia
+Mapa-múndi: peça para a criança localizar países, estados e cidades.
+Clima e estações: acompanhe o tempo na cidade e compare com outros lugares.
+Passeios locais: aproveite para ensinar sobre relevo, rios ou bairros da região.
+
+História
+Linha do tempo pessoal: construa uma linha do tempo da vida da criança.
+Histórias em família: converse sobre os avós, tradições e eventos importantes.
+Peças teatrais: encene pequenos trechos de fatos históricos.
+
+Arte
+Materiais variados: lápis de cor, tinta guache e recortes.
+Música e dança: apresente canções populares e incentive movimentos.
+Visitas virtuais a museus: muitos museus têm tours online.
+
+Ensino Religioso ou Ética
+Conversas sobre valores: respeito, solidariedade e convivência.
+Histórias ilustradas: parábolas, fábulas ou contos importantes.
+
+Dicas Gerais
+Rotina curta e regular: estude 20–30 minutos por matéria.
+Use jogos e tecnologia educativa: Kahoot, Duolingo ABC ou Matific.
+Misture teoria e prática: use exemplos reais.
+Ambiente organizado e silencioso.
+Elogie o esforço, não só o resultado.</pre>
+    </div>
+
+    <div id="fund2" class="tab-content">
+      <button class="close-tab">✖ Fechar</button>
+      <pre>Fundamental II (6º ao 9º ano)
+
+Matemática
+Revisão de fundamentos: garanta operações básicas e frações antes de avançar.
+Mapas de fórmulas: crie resumos visuais para teorema de Pitágoras e expressões algébricas.
+Prática constante: resolva 3–5 exercícios diferentes por dia.
+Problemas do cotidiano: calcule descontos, juros simples ou áreas usando situações reais.
+Vídeos e plataformas: use Khan Academy, YouTube ou apps de treino.
+
+Língua Portuguesa
+Leitura variada: intercale livros, artigos, notícias e crônicas.
+Gramática aplicada: pratique ortografia, análise sintática e pontuação.
+Produção de textos: escreva redações curtas e revise com alguém.
+Resumos e esquemas: resuma o conteúdo após a aula.
+
+Ciências / Biologia / Química / Física
+Experimentos caseiros: testar densidade com água e óleo, observar fungos.
+Modelos e desenhos: esquematize células, sistemas do corpo humano.
+Vídeos curtos e confiáveis: Manual do Mundo.
+Relacionar com o dia a dia.
+
+Geografia
+Mapas interativos: explore o Google Earth.
+Atualidades: acompanhe notícias sobre clima, economia e política.
+Resumos temáticos: relevo, hidrografia, urbanização e globalização.
+
+História
+Linha do tempo global: mantenha linha do tempo de grandes eventos.
+Documentários curtos: complementa o conteúdo do livro.
+Debates e conversas: discuta eventos históricos.
+Fichas-resumo: destaque causas, consequências e personagens importantes.
+
+Inglês e outras Línguas
+Música e séries: ouça músicas e traduza ou assista com legendas.
+Apps: Duolingo, Memrise e Quizlet.
+Diário simples: escreva uma frase por dia.
+
+Arte e Educação Física
+Arte: técnicas diferentes e explore estilos artísticos.
+Educação Física: pesquise regras de esportes praticados na escola.
+
+Estratégias Gerais
+Planejamento semanal: defina matérias para cada dia.
+Divida estudo: 40–50 minutos de foco + 10 minutos de pausa.
+Ensine o que aprendeu: explique para outra pessoa.
+Resumos visuais: mapas mentais, tabelas e fluxogramas.
+Ambiente organizado: mesa limpa e sem celular.
+Provas anteriores: prepare-se para vestibulares.</pre>
+    </div>
+
+    <div id="medio" class="tab-content">
+      <button class="close-tab">✖ Fechar</button>
+      <pre>Ensino Médio (1º ao 3º)
+
+Matemática
+Revisão de base: garanta que equações, frações e operações estão sólidas antes de avançar para funções, matrizes e trigonometria.
+Fichas de fórmulas: mantenha um resumo de fórmulas de geometria, probabilidade, logaritmos e progressões.
+Exercícios por níveis: comece com básicos, depois aumente a dificuldade.
+Simulados cronometrados: pratique com tempo real de prova para melhorar agilidade.
+
+Ciências da Natureza (Biologia, Química e Física)
+Biologia: use esquemas visuais para ciclos biogeoquímicos, genética e ecologia. Associe conceitos a exemplos do cotidiano.
+Química: memorize tabela periódica com cores/associações; treine balanceamento de reações e cálculos estequiométricos.
+Física: desenhe esquemas para entender forças, vetores e circuitos; resolva problemas aplicados a situações reais.
+Experimentos e vídeos: canais como Manual do Mundo e Universidades oferecem demonstrações práticas.
+
+Linguagens e Códigos (Português, Literatura, Inglês, Artes, Redação)
+Leitura crítica: leia jornais, artigos e livros; identifique tese, argumentos e conclusões.
+Redação: pratique uma por semana, seguindo modelos do ENEM.
+Literatura: organize os períodos literários com resumos de autores, obras e características.
+Inglês: assista a vídeos ou leia textos com legendas; aprenda vocabulário por contexto.
+
+Ciências Humanas (História, Geografia, Sociologia, Filosofia)
+História e Geografia: crie linhas do tempo e mapas conceituais; associe eventos históricos a transformações sociais e geográficas.
+Sociologia e Filosofia: resuma conceitos-chave e pense em exemplos atuais. Debata com colegas para fixar.
+Atualidades: acompanhe notícias para relacionar conteúdo teórico a fatos recentes.
+
+Organização e Técnicas de Estudo
+Planejamento semanal: distribua matérias ao longo da semana; reserve horários fixos.
+Técnica Pomodoro: 50 min de estudo + 10 min de pausa.
+Active recall (recordação ativa): teste-se com perguntas e flashcards.
+Mapas mentais e resumos: visualize conexões entre matérias.
+Estude explicando: ensine o conteúdo a outra pessoa ou para si mesmo.
+
+Preparação para Provas e Vestibulares
+Simulados completos: faça provas antigas do ENEM ou vestibulares.
+Treino de redação: pratique com temas atuais.
+Respeite horários de prova: treine resistência física e mental.
+Revisões rápidas: use vésperas de prova para revisar mapas e fórmulas.
+
+Saúde e Bem-estar
+Sono adequado: 7–8 horas por noite.
+Atividade física e alimentação equilibrada.
+Pausas intencionais: pequenas pausas ajudam a evitar sobrecarga mental.</pre>
+    </div>
+  </section>
+
+  <!-- Seção do Quiz -->
+  <section class="quiz-section">
+    <h2>📝 Quiz Interativo</h2>
+    <p>Clique no botão abaixo para iniciar o quiz!</p>
+    <button class="start-quiz-btn" onclick="location.href='quiz.html'">Iniciar Quiz</button>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2025 EducaTODOS. Todos os direitos reservados.</p>
+    <p class="music-info">
+      Todos Direitos das músicas ao:
+      <a href="https://www.youtube.com/channel/UCrOw0E3-URvN_y54hX9Jg6Q" target="_blank">Purrple Cat</a>
+    </p>
+  </footer>
+
+  <!-- JS -->
+  <script src="js/script.js"></script>
+  <script src="js/floating-menu.js"></script>
+  <script src="js/login.js"></script>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab-btn');
+    const contents = document.querySelectorAll('.tab-content');
+    const closeButtons = document.querySelectorAll('.close-tab');
+
+    // Alternar abas
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        contents.forEach(c => c.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.tab).classList.add('active');
+      });
+    });
+
+    // Fechar abas
+    closeButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const content = e.target.closest('.tab-content');
+        content.classList.remove('active');
+        tabs.forEach(t => t.classList.remove('active'));
+      });
+    });
+
+    // Aumento/Diminuição de fonte somente no texto das abas (<pre>)
+    const increaseFontBtn = document.getElementById('increase-font');
+    const decreaseFontBtn = document.getElementById('decrease-font');
+    const tabTextBlocks = document.querySelectorAll('.tab-content pre');
+    let fontSize = 16;
+
+    increaseFontBtn.addEventListener('click', () => {
+      fontSize += 2;
+      tabTextBlocks.forEach(tc => tc.style.fontSize = fontSize + "px");
+    });
+
+    decreaseFontBtn.addEventListener('click', () => {
+      fontSize = Math.max(12, fontSize - 2);
+      tabTextBlocks.forEach(tc => tc.style.fontSize = fontSize + "px");
+    });
+  </script>
+</body>
+</html>
